@@ -15,16 +15,27 @@ from pathlib import Path
 # whole career — "I have seen his five-year plan" — and the laugh comes
 # from where the sentence stops: "It contains no fish." Career, hours and
 # appetite all judged through one cat's priorities, in 133 characters.
-ENTRY = (
+# The review is built from its three beats so each part can be tuned
+# without touching the others: the grievance, the audit and the punchline.
+GRIEVANCE = (
     "He skipped my dinner to finish a spreadsheet, then ate cold noodles "
-    "standing up. I have seen his five-year plan. It contains no fish."
+    "standing up."
 )
+AUDIT = "I have seen his five-year plan."
+PUNCHLINE = "It contains no fish."
+ENTRY = " ".join((GRIEVANCE, AUDIT, PUNCHLINE))
+
+# Gate limits from the kit rules: the entry must be 1 to 199 characters.
+MIN_CHARS = 1
+MAX_CHARS = 199
 
 
 def validate(text: str) -> str:
     """Gate: UTF-8 text, 1 to 199 characters, a single non-blank line."""
     text = text.strip()
-    assert 1 <= len(text) <= 199, f"entry must be 1-199 chars, got {len(text)}"
+    assert MIN_CHARS <= len(text) <= MAX_CHARS, (
+        f"entry must be {MIN_CHARS}-{MAX_CHARS} chars, got {len(text)}"
+    )
     assert "\n" not in text and text, "entry must be a single non-blank line"
     return text
 
